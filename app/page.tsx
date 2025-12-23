@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Smartphone, ChevronRight, Check, Sparkles, Shield, Sun, Star, ShoppingBag } from 'lucide-react';
+import { Smartphone, ChevronRight, Check, Star, ShoppingBag, X } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -24,443 +24,367 @@ const colors = [
   { name: 'Rosa', value: 'pink', hex: '#ec4899' },
 ];
 
+const testimonials = [
+  { name: 'Maria Silva', model: 'iPhone 14 Pro', text: 'Capa perfeita! O acabamento fosco é exatamente como nas fotos. Não escorrega e protege muito bem.', rating: 5 },
+  { name: 'João Santos', model: 'iPhone 15', text: 'Melhor custo-benefício! Aparência premium e proteção real. Já derrubei várias vezes e o celular está intacto.', rating: 5 },
+  { name: 'Ana Costa', model: 'iPhone 13 Pro Max', text: 'Adorei o toque suave e o visual série 17. Todo mundo pergunta onde comprei. Super recomendo!', rating: 5 },
+  { name: 'Pedro Oliveira', model: 'iPhone 12 Pro', text: 'Qualidade excelente! A capa encaixa perfeitamente e o acabamento fosco realmente elimina os reflexos.', rating: 5 },
+  { name: 'Carla Mendes', model: 'iPhone 15 Pro Max', text: 'Entrega rápida e produto de alta qualidade. Vale muito a pena pelo preço oferecido.', rating: 5 },
+  { name: 'Roberto Lima', model: 'iPhone 14', text: 'Material resistente e visual elegante. A proteção é completa e não interfere no uso do celular.', rating: 5 },
+  { name: 'Fernanda Souza', model: 'iPhone 13', text: 'Transformou completamente o visual do meu iPhone! Parece realmente um iPhone 17. Recomendo!', rating: 5 },
+  { name: 'Lucas Almeida', model: 'iPhone 15 Pro', text: 'Excelente qualidade! O vidro fosco é perfeito e a proteção é top. Comprei duas unidades.', rating: 5 },
+  { name: 'Juliana Ferreira', model: 'iPhone 14 Plus', text: 'Produto incrível! Visual premium e proteção real. Já indiquei para várias amigas.', rating: 5 },
+  { name: 'Rafael Costa', model: 'iPhone 16 Pro', text: 'Melhor compra que fiz! A capa é linda, protege bem e o preço é justo. Super recomendo!', rating: 5 },
+  { name: 'Patricia Santos', model: 'iPhone 13 Pro', text: 'Adorei! O acabamento fosco é perfeito e não marca digitais. Qualidade premium.', rating: 5 },
+  { name: 'Marcos Oliveira', model: 'iPhone 12', text: 'Produto de excelente qualidade! Visual elegante e proteção completa. Vale cada centavo.', rating: 5 },
+];
+
 export default function Home() {
   const router = useRouter();
   const [selectedFamily, setSelectedFamily] = useState<string | null>(null);
   const [selectedModel, setSelectedModel] = useState<string | null>(null);
   const [selectedColor, setSelectedColor] = useState('black');
+  const [showModelSelector, setShowModelSelector] = useState(false);
+  const [selectedImage, setSelectedImage] = useState(0);
   const selectorRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const descriptionRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    if (videoRef.current) {
-      const video = videoRef.current;
-      let hasSetInitialTime = false;
-      let lastTime = 0;
-      
-      const setVideoTime = () => {
-        if (!hasSetInitialTime && video.readyState >= 2) {
-          video.currentTime = 15;
-          hasSetInitialTime = true;
-        }
-      };
-
-      const handleLoadedData = () => {
-        setVideoTime();
-      };
-
-      const handleCanPlay = () => {
-        setVideoTime();
-      };
-
-      // Verifica quando o vídeo está próximo do fim (loop) e volta para 15s
-      const handleTimeUpdate = () => {
-        const currentTime = video.currentTime;
-        const duration = video.duration;
-        
-        // Se o vídeo voltou para o início (loop), volta para 15s
-        if (currentTime < 1 && lastTime > duration - 1 && hasSetInitialTime) {
-          video.currentTime = 15;
-        }
-        
-        lastTime = currentTime;
-      };
-      
-      video.addEventListener('loadeddata', handleLoadedData);
-      video.addEventListener('canplay', handleCanPlay);
-      video.addEventListener('timeupdate', handleTimeUpdate);
-      
-      // Se o vídeo já estiver carregado, definir imediatamente
-      if (video.readyState >= 2) {
-        setVideoTime();
-      }
-      
-      return () => {
-        video.removeEventListener('loadeddata', handleLoadedData);
-        video.removeEventListener('canplay', handleCanPlay);
-        video.removeEventListener('timeupdate', handleTimeUpdate);
-      };
-    }
-  }, []);
+  const productImages = ['/5640-2.png', '/5640-2.png', '/5640-2.png'];
 
   const scrollToSelector = () => {
     selectorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
-  const handleCheckout = () => {
+  const scrollToDescription = () => {
+    descriptionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const handleCheckout = (cartType: 'single' | 'double') => {
     if (selectedModel && selectedColor) {
-      router.push(`/product?model=${encodeURIComponent(selectedModel)}&color=${selectedColor}`);
+      const checkoutUrl = cartType === 'single' 
+        ? `https://checkout1.com?model=${encodeURIComponent(selectedModel)}&color=${selectedColor}`
+        : `https://checkout2.com?model=${encodeURIComponent(selectedModel)}&color=${selectedColor}`;
+      window.location.href = checkoutUrl;
     } else {
-      scrollToSelector();
+      setShowModelSelector(true);
     }
   };
 
   return (
     <div className="min-h-screen bg-white">
-      {/* Section 1: Hero + Copy de Venda */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
-        {/* Video Background - Subtle and Elegant */}
-        <div className="absolute inset-0 z-0">
-          <video
-            ref={videoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover opacity-30"
-            style={{ objectPosition: 'center center', transform: 'scale(1.05)' }}
-          >
-            <source src="/Introducing iPhone 17 Pro ｜ Apple [_-AS5DtDeqs].mp4" type="video/mp4" />
-          </video>
-          
-          {/* Minimal overlay - just enough for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60" />
-        </div>
+      {/* Header Message */}
+      <div className="bg-amber-500 text-white text-center py-2 text-sm font-medium">
+        3x sem juros a partir de R$ 199,90
+      </div>
 
-        {/* Content - Centered and Elegant */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 w-full py-20">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            {/* Left - Copy - Clean and Minimalist */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="space-y-6 lg:space-y-8"
-            >
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.2 }}
-                className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-medium px-4 py-1.5 rounded-full"
-              >
-                <span className="w-1.5 h-1.5 bg-white rounded-full" />
-                Proteção Premium 2025
-              </motion.div>
+      {/* Logo */}
+      <div className="max-w-7xl mx-auto px-6 py-4">
+        <div className="text-2xl font-bold text-gray-900">Capa Fosca AG</div>
+      </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-              >
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-light text-white leading-[1.1] mb-3 tracking-tight">
-                  Capa Fosca AG
-                </h1>
-                <p className="text-2xl sm:text-3xl lg:text-4xl font-light text-white/90 leading-[1.1] tracking-tight">
-                  Para seu iPhone
-                </p>
-              </motion.div>
-
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4 }}
-                className="text-lg lg:text-xl text-white/80 leading-relaxed max-w-lg font-light"
-              >
-                Acabamento fosco premium que elimina reflexos, oferece proteção total e um toque suave incomparável. Design elegante inspirado na Série 17.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="pt-2"
-              >
-                <div className="flex items-baseline gap-4 mb-3">
-                  <span className="text-sm text-white/50 line-through font-light">R$ 129,90</span>
-                  <span className="text-4xl lg:text-5xl font-light text-white tracking-tight">R$ 79,90</span>
-                </div>
-                <p className="text-white/70 text-sm font-light">Economize R$ 50,00</p>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6 }}
-                className="pt-2"
-              >
-                <Button 
-                  onClick={scrollToSelector} 
-                  size="lg" 
-                  className="bg-white text-black hover:bg-white/90 text-base font-medium px-8 py-6 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl"
-                >
-                  Escolher Modelo
-                  <ChevronRight className="w-4 h-4 ml-2" />
-                </Button>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.7 }}
-                className="flex items-center gap-8 text-sm text-white/70 font-light pt-2"
-              >
-                <span className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-white" />
-                  Frete Grátis
-                </span>
-                <span className="flex items-center gap-2">
-                  <Check className="w-4 h-4 text-white" />
-                  Garantia 90 dias
-                </span>
-              </motion.div>
-            </motion.div>
-
-            {/* Right - Product Visual - Prominent and Elegant */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, delay: 0.4, ease: "easeOut" }}
-              className="relative flex items-center justify-center lg:justify-end"
-            >
-              <div className="relative w-full max-w-md lg:max-w-lg">
-                {/* Animated Glow Effect */}
-                <motion.div
-                  animate={{
-                    opacity: [0.35, 0.55, 0.35],
-                    scale: [1, 1.08, 1],
-                  }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="absolute inset-0 bg-gradient-to-br from-white/12 via-white/6 to-transparent rounded-3xl blur-3xl"
-                />
-                
-                {/* Floating Animation */}
-                <motion.div
-                  animate={{
-                    y: [0, -18, 0],
-                    x: [0, 5, 0],
-                    rotate: [0, 3, -1.5, 0],
-                  }}
-                  transition={{
-                    duration: 5.5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="relative"
-                >
-                  {/* Scale Pulse */}
-                  <motion.div
-                    animate={{
-                      scale: [1, 1.03, 1],
-                    }}
-                    transition={{
-                      duration: 4.5,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  >
-                    <Image 
-                      src="/5640-2.png"
-                      alt="Capa Fosca AG iPhone"
-                      width={600}
-                      height={800}
-                      className="relative w-full h-auto drop-shadow-2xl"
-                      priority
-                    />
-                  </motion.div>
-                </motion.div>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 2: Seleção de Modelo + Cor */}
-      <section ref={selectorRef} className="py-20 bg-gray-50">
-        <div className="max-w-5xl mx-auto px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Personalize sua capa</h2>
-            <p className="text-gray-600 text-lg">Escolha o modelo do seu iPhone e a cor preferida</p>
-          </motion.div>
-
-          <div className="space-y-12">
-            {/* Model Selection */}
-            <div className="space-y-6">
-              <h3 className="text-2xl font-semibold text-gray-900">1. Modelo do iPhone</h3>
-              
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {Object.keys(iphoneModels).map((family) => (
-                  <button
-                    key={family}
-                    onClick={() => { setSelectedFamily(family); setSelectedModel(null); }}
-                    className={`
-                      relative p-5 rounded-xl border-2 transition-all duration-300
-                      ${selectedFamily === family 
-                        ? 'border-gray-900 bg-gray-900 text-white shadow-lg' 
-                        : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300'
-                      }
-                    `}
-                  >
-                    <Smartphone className={`w-6 h-6 mx-auto mb-2 ${selectedFamily === family ? 'text-white' : 'text-gray-400'}`} />
-                    <span className="text-xs font-semibold block">{family}</span>
-                    {selectedFamily === family && (
-                      <div className="absolute -top-2 -right-2 w-5 h-5 bg-amber-500 rounded-full flex items-center justify-center">
-                        <Check className="w-3 h-3 text-white" />
-                      </div>
-                    )}
-                  </button>
-                ))}
-              </div>
-
-              <AnimatePresence>
-                {selectedFamily && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="grid sm:grid-cols-2 gap-2 pt-4"
-                  >
-                    {iphoneModels[selectedFamily as keyof typeof iphoneModels].map((model: string) => (
-                      <button
-                        key={model}
-                        onClick={() => setSelectedModel(model)}
-                        className={`
-                          p-4 rounded-xl border-2 text-left transition-all duration-300 flex items-center justify-between
-                          ${selectedModel === model 
-                            ? 'border-amber-500 bg-amber-50' 
-                            : 'border-gray-200 bg-white hover:border-gray-300'
-                          }
-                        `}
-                      >
-                        <span className={`font-medium ${selectedModel === model ? 'text-amber-700' : 'text-gray-700'}`}>
-                          {model}
-                        </span>
-                        {selectedModel === model && (
-                          <Check className="w-5 h-5 text-amber-500" />
-                        )}
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Color Selection */}
-            <div className="space-y-6">
-              <h3 className="text-2xl font-semibold text-gray-900">2. Cor da capa</h3>
-              
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                {colors.map((color) => (
-                  <button
-                    key={color.value}
-                    onClick={() => setSelectedColor(color.value)}
-                    className={`
-                      relative p-6 rounded-xl border-2 transition-all duration-300
-                      ${selectedColor === color.value 
-                        ? 'border-amber-500 shadow-lg' 
-                        : 'border-gray-200 hover:border-gray-300'
-                      }
-                    `}
-                  >
-                    <div 
-                      className="w-12 h-12 rounded-full mx-auto mb-3"
-                      style={{ 
-                        backgroundColor: color.hex,
-                        border: color.border ? '1px solid #e5e7eb' : 'none'
-                      }}
-                    />
-                    <span className="text-sm font-medium text-gray-900">{color.name}</span>
-                    {selectedColor === color.value && (
-                      <div className="absolute -top-2 -right-2 w-6 h-6 bg-amber-500 rounded-full flex items-center justify-center">
-                        <Check className="w-3.5 h-3.5 text-white" />
-                      </div>
-                    )}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* CTA Button */}
-            <Button 
-              onClick={handleCheckout}
-              size="lg" 
-              disabled={!selectedModel}
-              className="w-full bg-amber-500 hover:bg-amber-600 text-white text-lg py-6 rounded-full disabled:opacity-50"
-            >
-              {selectedModel ? 'Adicionar ao Carrinho - R$ 79,90' : 'Selecione um modelo'}
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 3: Descrição do Produto */}
-      <section className="py-20 bg-white">
+      {/* Section 1: Product Exposition - GoCase Style */}
+      <section className="py-12 bg-white">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="space-y-6"
-            >
-              <h2 className="text-4xl font-bold text-gray-900">
-                Proteção premium com <span className="text-amber-600">acabamento fosco AG</span>
-              </h2>
+          <div className="grid lg:grid-cols-2 gap-12 items-start">
+            {/* Left - Product Images */}
+            <div className="space-y-4">
+              {/* Main Image */}
+              <div className="relative aspect-square bg-gray-50 rounded-lg overflow-hidden">
+                <Image
+                  src={productImages[selectedImage]}
+                  alt="Capa Fosca AG iPhone"
+                  fill
+                  className="object-contain p-4"
+                  priority
+                />
+              </div>
+              
+              {/* Thumbnails */}
+              <div className="flex gap-3">
+                {productImages.map((img, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setSelectedImage(idx)}
+                    className={`relative w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
+                      selectedImage === idx 
+                        ? 'border-amber-500 ring-2 ring-amber-200' 
+                        : 'border-gray-200 hover:border-gray-300'
+                    }`}
+                  >
+                    <Image
+                      src={img}
+                      alt={`Vista ${idx + 1}`}
+                      fill
+                      className="object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
 
-              <p className="text-lg text-gray-600 leading-relaxed">
-                Nossa capa com acabamento AG (Anti-Glare) oferece uma textura fosca premium que elimina reflexos 
-                e proporciona um toque suave e agradável. Proteja seu iPhone com estilo.
-              </p>
+            {/* Right - Product Info */}
+            <div className="space-y-6">
+              {/* Title */}
+              <div>
+                <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-2">
+                  Transforme seu telefone em um IPHONE 17
+                </h1>
+                <p className="text-lg text-gray-600">
+                  Capinha de Vidro Fosco com alta qualidade e ultra resistente.
+                </p>
+              </div>
 
-              <div className="space-y-4">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Sparkles className="w-6 h-6 text-amber-600" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Acabamento Premium AG</h4>
-                    <p className="text-gray-600">Textura fosca sofisticada que não acumula digitais</p>
-                  </div>
+              {/* Ratings */}
+              <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1 text-amber-500">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-current" />
+                  ))}
                 </div>
+                <span className="text-gray-700 font-medium">4.9</span>
+                <span className="text-gray-500">(2.847 avaliações)</span>
+              </div>
 
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Shield className="w-6 h-6 text-blue-600" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Proteção Total 360°</h4>
-                    <p className="text-gray-600">Bordas elevadas protegem câmera e tela contra impactos</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Sun className="w-6 h-6 text-green-600" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Material Anti-Amarelamento</h4>
-                    <p className="text-gray-600">Resistente a UV, mantém a aparência original por mais tempo</p>
-                  </div>
+              {/* Price */}
+              <div className="pt-4 border-t border-gray-200">
+                <div className="flex items-baseline gap-4 mb-2">
+                  <span className="text-lg text-gray-400 line-through">R$ 139,90</span>
+                  <span className="text-5xl font-bold text-gray-900">R$ 79,90</span>
+                  <span className="bg-green-500 text-white text-sm font-bold px-3 py-1 rounded">
+                    42% OFF
+                  </span>
                 </div>
               </div>
-            </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="relative"
-            >
-              <img 
-                src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=800&h=800&fit=crop"
-                alt="Detalhe da capa"
-                className="w-full rounded-3xl shadow-2xl"
-              />
-            </motion.div>
+              {/* 50% OFF Offer */}
+              <div className="bg-amber-50 border-2 border-amber-200 rounded-lg p-6">
+                <p className="font-semibold text-gray-900 mb-4 text-lg">
+                  Leve mais uma capinha com mais 50% de desconto no segundo modelo.
+                </p>
+                <div className="grid grid-cols-2 gap-3">
+                  <Button
+                    onClick={() => handleCheckout('single')}
+                    className="bg-gray-900 hover:bg-gray-800 text-white py-3"
+                  >
+                    Comprar 1 Unidade
+                  </Button>
+                  <Button
+                    onClick={() => handleCheckout('double')}
+                    className="bg-amber-500 hover:bg-amber-600 text-white py-3"
+                  >
+                    Comprar 2 Unidades
+                  </Button>
+                </div>
+              </div>
+
+              {/* Model Selection Button */}
+              <div>
+                <button
+                  onClick={() => setShowModelSelector(true)}
+                  className="w-full border-2 border-gray-300 rounded-lg p-4 text-left hover:border-gray-400 transition-colors"
+                >
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <p className="text-sm text-gray-500 mb-1">Selecione seu iPhone</p>
+                      <p className="font-medium text-gray-900">
+                        {selectedModel || 'Toque para selecionar'}
+                      </p>
+                    </div>
+                    <ChevronRight className="w-5 h-5 text-gray-400" />
+                  </div>
+                </button>
+              </div>
+
+              {/* Color Selection */}
+              <div>
+                <h3 className="text-sm font-medium text-gray-900 mb-3">Cor</h3>
+                <div className="grid grid-cols-4 gap-3">
+                  {colors.map((color) => (
+                    <button
+                      key={color.value}
+                      onClick={() => setSelectedColor(color.value)}
+                      className={`relative p-4 rounded-lg border-2 transition-all ${
+                        selectedColor === color.value 
+                          ? 'border-amber-500 ring-2 ring-amber-200' 
+                          : 'border-gray-200 hover:border-gray-300'
+                      }`}
+                    >
+                      <div 
+                        className="w-10 h-10 rounded-full mx-auto mb-2"
+                        style={{ 
+                          backgroundColor: color.hex,
+                          border: color.border ? '1px solid #e5e7eb' : 'none'
+                        }}
+                      />
+                      <span className="text-xs font-medium text-gray-900 block text-center">{color.name}</span>
+                      {selectedColor === color.value && (
+                        <div className="absolute -top-1 -right-1 w-5 h-5 bg-amber-500 rounded-full flex items-center justify-center">
+                          <Check className="w-3 h-3 text-white" />
+                        </div>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Add to Cart */}
+              <Button
+                onClick={() => handleCheckout('single')}
+                disabled={!selectedModel}
+                size="lg"
+                className="w-full bg-amber-500 hover:bg-amber-600 text-white text-lg py-6 disabled:opacity-50"
+              >
+                <ShoppingBag className="w-5 h-5 mr-2" />
+                {selectedModel ? 'Adicionar ao Carrinho - R$ 79,90' : 'Selecione um modelo'}
+              </Button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Section 4: Prova Social */}
-      <section className="py-20 bg-gray-50">
+      {/* Model Selector Modal */}
+      <AnimatePresence>
+        {showModelSelector && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+            onClick={() => setShowModelSelector(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              onClick={(e: React.MouseEvent) => e.stopPropagation()}
+              className="bg-white rounded-2xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+            >
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold text-gray-900">Selecione seu iPhone</h2>
+                <button
+                  onClick={() => setShowModelSelector(false)}
+                  className="text-gray-400 hover:text-gray-600"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+
+              <div className="space-y-6">
+                {Object.keys(iphoneModels).map((family) => (
+                  <div key={family}>
+                    <h3 className="font-semibold text-gray-900 mb-3">{family}</h3>
+                    <div className="grid grid-cols-2 gap-2">
+                      {iphoneModels[family as keyof typeof iphoneModels].map((model: string) => (
+                        <button
+                          key={model}
+                          onClick={() => {
+                            setSelectedModel(model);
+                            setShowModelSelector(false);
+                          }}
+                          className={`p-3 rounded-lg border-2 text-left transition-all ${
+                            selectedModel === model 
+                              ? 'border-amber-500 bg-amber-50' 
+                              : 'border-gray-200 hover:border-gray-300'
+                          }`}
+                        >
+                          <span className={`font-medium ${selectedModel === model ? 'text-amber-700' : 'text-gray-700'}`}>
+                            {model}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Section 2: Product Description */}
+      <section ref={descriptionRef} className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <h2 className="text-4xl font-bold text-gray-900 mb-12 text-center">Descrição do Produto</h2>
+          
+          <div className="prose prose-lg max-w-none">
+            <div className="grid lg:grid-cols-2 gap-12 items-center mb-12">
+              <div>
+                <Image
+                  src="/5640-2.png"
+                  alt="Capa Fosca AG"
+                  width={600}
+                  height={800}
+                  className="w-full rounded-2xl"
+                />
+              </div>
+              <div className="space-y-4 text-gray-700 leading-relaxed">
+                <p className="text-xl">
+                  Você já imaginou <strong>seguir um iPhone 17 nas mãos</strong> e sentir os olhares curiosos por onde passa?
+                </p>
+                <p>
+                  Com esta capinha premium, isso é possível.
+                </p>
+                <p>
+                  Feita em <strong>vidro fosco de alta qualidade</strong>, ela reproduz com perfeição o design do novo iPhone 17, dando a quem a usa a mesma presença marcante, aquele ar de exclusividade que chama atenção na balada, no bar ou em qualquer lugar.
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-6 text-gray-700 leading-relaxed mb-12">
+              <p>
+                <strong>Mais do que uma capinha, é um símbolo de estilo e status.</strong>
+              </p>
+              <p>
+                Quem vê, acredita. Quem usa, se destaca.
+              </p>
+              <p>
+                Além do visual impecável, ela é <strong>ultra resistente a quedas</strong>, e ainda vem com proteção de lente removível, mantendo suas câmeras seguras e sem riscos.
+              </p>
+              <p>
+                Cada unidade passa por uma <strong>rigorosa inspeção de qualidade</strong>, garantindo que você receba apenas o melhor.
+              </p>
+            </div>
+
+            {/* Video Section */}
+            <div className="mb-12">
+              <div className="relative aspect-video bg-gray-100 rounded-2xl overflow-hidden">
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/VIDEO_ID_SHOPEE?autoplay=0&mute=1&controls=1"
+                  className="absolute inset-0 w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  title="Vídeo do Produto"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-6 text-gray-700 leading-relaxed text-center">
+              <p className="text-2xl font-bold">
+                Chegou a hora de viver o hype.
+              </p>
+              <p className="text-xl">
+                Mostre atitude. Impressione.
+              </p>
+              <p className="text-2xl font-bold text-amber-600">
+                Transforme seu iPhone em um 17 e o seu estilo, em um evento.
+              </p>
+            </div>
+
+            <div className="text-center mt-12">
+              <Button
+                onClick={scrollToSelector}
+                size="lg"
+                className="bg-amber-500 hover:bg-amber-600 text-white text-lg px-8 py-6"
+              >
+                COMPRAR AGORA
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3: Testimonials */}
+      <section ref={selectorRef} className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -478,34 +402,15 @@ export default function Home() {
             </div>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                name: 'Maria Silva',
-                model: 'iPhone 14 Pro',
-                text: 'Capa perfeita! O acabamento fosco é exatamente como nas fotos. Não escorrega e protege muito bem.',
-                rating: 5
-              },
-              {
-                name: 'João Santos',
-                model: 'iPhone 15',
-                text: 'Melhor custo-benefício! Aparência premium e proteção real. Já derrubei várias vezes e o celular está intacto.',
-                rating: 5
-              },
-              {
-                name: 'Ana Costa',
-                model: 'iPhone 13 Pro Max',
-                text: 'Adorei o toque suave e o visual série 17. Todo mundo pergunta onde comprei. Super recomendo!',
-                rating: 5
-              }
-            ].map((testimonial, idx) => (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {testimonials.map((testimonial, idx) => (
               <motion.div
                 key={idx}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="bg-white rounded-2xl p-6 shadow-sm"
+                transition={{ delay: idx * 0.05 }}
+                className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100"
               >
                 <div className="flex items-center gap-1 text-amber-500 mb-3">
                   {[...Array(testimonial.rating)].map((_, i) => (
@@ -525,4 +430,3 @@ export default function Home() {
     </div>
   );
 }
-
