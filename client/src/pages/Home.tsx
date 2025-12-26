@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Star, Shield, Smartphone, Zap, Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -12,13 +12,22 @@ import {
 } from "@/components/ui/accordion";
 
 // Assets
-import heroImage from "@assets/generated_images/premium_matte_titanium_iphone_case_floating.png";
+import imgTitanium from "@assets/generated_images/natural_titanium_iphone_case_back_view_isolated.png";
+import imgSilver from "@assets/generated_images/silver_white_iphone_case_side_angle_isolated.png";
+import imgBlue from "@assets/generated_images/deep_blue_iphone_case_floating_isolated.png";
+import imgGold from "@assets/generated_images/soft_gold_iphone_case_back_view_isolated.png";
 import textureImage from "@assets/generated_images/close_up_matte_glass_texture_detail.png";
-import lifestyleImage from "@assets/generated_images/lifestyle_shot_holding_the_phone_case.png";
 
 export default function Home() {
   const [selectedColor, setSelectedColor] = useState("titanium");
   const [selectedModel, setSelectedModel] = useState("15promax");
+
+  const colorImages: Record<string, string> = {
+    titanium: imgTitanium,
+    silver: imgSilver,
+    blue: imgBlue,
+    gold: imgGold
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
@@ -41,17 +50,21 @@ export default function Home() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8 }}
-              className="relative aspect-square bg-secondary/20 rounded-[2.5rem] overflow-hidden flex items-center justify-center p-8 md:p-12 border border-border/50"
+              className="relative aspect-square bg-secondary/10 rounded-[2.5rem] overflow-hidden flex items-center justify-center p-4 md:p-8 border border-border/30"
             >
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white to-transparent opacity-40"></div>
-              <motion.img 
-                key={selectedColor}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                src={heroImage}
-                alt="Product Visual"
-                className="w-full h-auto object-contain drop-shadow-2xl relative z-10"
-              />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white to-transparent opacity-30"></div>
+              <AnimatePresence mode="wait">
+                <motion.img 
+                  key={selectedColor}
+                  initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
+                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                  exit={{ opacity: 0, scale: 1.1, rotate: 5 }}
+                  transition={{ duration: 0.4, ease: "easeOut" }}
+                  src={colorImages[selectedColor]}
+                  alt={`iPhone Case ${selectedColor}`}
+                  className="w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.15)] z-10 mix-blend-multiply"
+                />
+              </AnimatePresence>
               <div className="absolute bottom-6 left-6 flex gap-2">
                 <div className="bg-white/80 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-blue-600 shadow-sm">Pronta Entrega</div>
                 <div className="bg-white/80 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-foreground shadow-sm">Premium Edition</div>
@@ -75,7 +88,7 @@ export default function Home() {
                 
                 <h1 className="text-4xl md:text-5xl font-heading font-bold tracking-tighter leading-tight">
                   Capa AG Glass Premium <br />
-                  <span className="text-muted-foreground">Acabamento Titanium</span>
+                  <span className="text-muted-foreground uppercase text-2xl md:text-3xl tracking-normal">Efeito Titanium 16</span>
                 </h1>
                 
                 <p className="text-lg text-muted-foreground leading-relaxed">
@@ -114,7 +127,7 @@ export default function Home() {
                   <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Cor do Acabamento</Label>
                   <RadioGroup value={selectedColor} onValueChange={setSelectedColor} className="flex gap-4">
                     {["titanium", "silver", "blue", "gold"].map((color) => {
-                      const bgColors = {
+                      const bgColors: Record<string, string> = {
                         titanium: "bg-slate-700",
                         silver: "bg-gray-200",
                         blue: "bg-blue-900",
@@ -125,7 +138,7 @@ export default function Home() {
                           <RadioGroupItem value={color} id={`c-${color}`} className="peer sr-only" />
                           <Label
                             htmlFor={`c-${color}`}
-                            className={`w-12 h-12 rounded-full ${bgColors[color as keyof typeof bgColors]} cursor-pointer border-2 transition-all ${
+                            className={`w-12 h-12 rounded-full ${bgColors[color]} cursor-pointer border-2 transition-all ${
                               selectedColor === color ? "border-blue-500 ring-4 ring-blue-500/10 scale-110" : "border-transparent"
                             }`}
                           />
