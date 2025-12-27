@@ -2,4 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+/* KING CASES Brand Colors */
+:root {
+  --king-primary: #6C5E5E;
+  --king-dark: #5A4D4D;
+  --king-darker: #4A3E3E;
+  --king-light: #8A7A7A;
+  --king-lighter: #F5F3F2;
+}
+
+/* Custom Scrollbar for thumbnails */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #6C5E5E;
+  border-radius: 10px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: #5A4D4D;
+}
+
 

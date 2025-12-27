@@ -36,3 +36,6 @@ export default function Header({ onBuyClick }: HeaderProps) {
   );
 }
 
+
+
+

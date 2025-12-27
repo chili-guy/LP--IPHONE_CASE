@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Smartphone, ChevronRight, Check, Star, ShoppingBag, X } from 'lucide-react';
+import { Smartphone, ChevronRight, Check, Star, ShoppingBag, X, Sparkles, Shield } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -46,10 +46,23 @@ export default function Home() {
   const [selectedColor, setSelectedColor] = useState('black');
   const [showModelSelector, setShowModelSelector] = useState(false);
   const [selectedImage, setSelectedImage] = useState(0);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isHovering, setIsHovering] = useState(false);
+  const imageContainerRef = useRef<HTMLDivElement>(null);
   const selectorRef = useRef<HTMLElement>(null);
   const descriptionRef = useRef<HTMLElement>(null);
 
-  const productImages = ['/5640-2.png', '/5640-2.png', '/5640-2.png'];
+  const productImages = [
+    '/sg-11134201-821f3-mh785942r8y346.webp',
+    '/sg-11134201-822x4-mhzwac6rte6e7e.webp',
+    '/sg-11134201-822xc-mhzwaf64h53a6a.webp',
+    '/sg-11134201-822xg-mhzwaefxa8sl4f.webp',
+    '/sg-11134201-822xs-mhzwadueyosl9d.webp',
+    '/sg-11134201-822xs-mhzwagedbqiq99.webp',
+    '/sg-11134201-822y9-mhzwad5jx3pge6.webp',
+    '/sg-11134201-822ym-mhzwabgum39c09.webp',
+    '/sg-11134201-82301-mhzwah3ajzewd5.webp',
+  ];
 
   const scrollToSelector = () => {
     selectorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -73,13 +86,8 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white">
       {/* Header Message */}
-      <div className="bg-amber-500 text-white text-center py-2 text-sm font-medium">
+      <div className="text-white text-center py-2 text-sm font-medium" style={{ backgroundColor: '#6C5E5E' }}>
         3x sem juros a partir de R$ 199,90
-      </div>
-
-      {/* Logo */}
-      <div className="max-w-7xl mx-auto px-6 py-4">
-        <div className="text-2xl font-bold text-gray-900">Capa Fosca AG</div>
       </div>
 
       {/* Section 1: Product Exposition - GoCase Style */}
@@ -88,8 +96,22 @@ export default function Home() {
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             {/* Left - Product Images */}
             <div className="space-y-4">
-              {/* Main Image */}
-              <div className="relative aspect-square bg-gray-50 rounded-lg overflow-hidden">
+              {/* Main Image with Magnifying Glass Effect */}
+              <div 
+                ref={imageContainerRef}
+                className="relative aspect-square bg-gray-50 rounded-lg overflow-hidden cursor-crosshair"
+                onMouseMove={(e: React.MouseEvent<HTMLDivElement>) => {
+                  if (imageContainerRef.current) {
+                    const rect = imageContainerRef.current.getBoundingClientRect();
+                    setMousePosition({
+                      x: e.clientX - rect.left,
+                      y: e.clientY - rect.top
+                    });
+                  }
+                }}
+                onMouseEnter={() => setIsHovering(true)}
+                onMouseLeave={() => setIsHovering(false)}
+              >
                 <Image
                   src={productImages[selectedImage]}
                   alt="Capa Fosca AG iPhone"
@@ -97,17 +119,41 @@ export default function Home() {
                   className="object-contain p-4"
                   priority
                 />
+                
+                {/* Magnifying Glass Effect - Circular Zoom Following Mouse */}
+                {isHovering && (
+                  <div
+                    className="absolute pointer-events-none border-4 border-white rounded-full shadow-2xl z-10"
+                    style={{
+                      width: '200px',
+                      height: '200px',
+                      left: `${mousePosition.x}px`,
+                      top: `${mousePosition.y}px`,
+                      backgroundImage: `url(${productImages[selectedImage]})`,
+                      backgroundSize: imageContainerRef.current 
+                        ? `${imageContainerRef.current.offsetWidth * 2.5}px` 
+                        : '1000px',
+                      backgroundPosition: imageContainerRef.current
+                        ? `${-(mousePosition.x * 2.5 - 250)}px ${-(mousePosition.y * 2.5 - 250)}px`
+                        : '0 0',
+                      backgroundRepeat: 'no-repeat',
+                      transform: 'translate(-50%, -50%)',
+                      clipPath: 'circle(96px at center)',
+                      boxShadow: '0 0 0 4px rgba(255,255,255,0.9), 0 0 30px rgba(0,0,0,0.4)',
+                    }}
+                  />
+                )}
               </div>
               
-              {/* Thumbnails */}
-              <div className="flex gap-3">
+              {/* Thumbnails - Scrollable */}
+              <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
                 {productImages.map((img, idx) => (
                   <button
                     key={idx}
                     onClick={() => setSelectedImage(idx)}
-                    className={`relative w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
+                    className={`relative flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 transition-all ${
                       selectedImage === idx 
-                        ? 'border-amber-500 ring-2 ring-amber-200' 
+                        ? 'border-[#6C5E5E] ring-2 ring-[#6C5E5E]/20' 
                         : 'border-gray-200 hover:border-gray-300'
                     }`}
                   >
@@ -136,7 +182,7 @@ export default function Home() {
 
               {/* Ratings */}
               <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1 text-amber-500">
+                <div className="flex items-center gap-1" style={{ color: '#6C5E5E' }}>
                   {[...Array(5)].map((_, i) => (
                     <Star key={i} className="w-5 h-5 fill-current" />
                   ))}
@@ -150,27 +196,30 @@ export default function Home() {
                 <div className="flex items-baseline gap-4 mb-2">
                   <span className="text-lg text-gray-400 line-through">R$ 139,90</span>
                   <span className="text-5xl font-bold text-gray-900">R$ 79,90</span>
-                  <span className="bg-green-500 text-white text-sm font-bold px-3 py-1 rounded">
+                  <span className="text-white text-sm font-bold px-3 py-1 rounded" style={{ backgroundColor: '#6C5E5E' }}>
                     42% OFF
                   </span>
                 </div>
               </div>
 
               {/* 50% OFF Offer */}
-              <div className="bg-amber-50 border-2 border-amber-200 rounded-lg p-6">
+              <div className="border-2 rounded-lg p-6" style={{ backgroundColor: '#F5F3F2', borderColor: '#6C5E5E' }}>
                 <p className="font-semibold text-gray-900 mb-4 text-lg">
                   Leve mais uma capinha com mais 50% de desconto no segundo modelo.
                 </p>
                 <div className="grid grid-cols-2 gap-3">
                   <Button
                     onClick={() => handleCheckout('single')}
-                    className="bg-gray-900 hover:bg-gray-800 text-white py-3"
+                    className="text-white py-3"
+                    style={{ backgroundColor: '#5A4D4D' }}
+                    onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#4A3E3E'}
+                    onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#5A4D4D'}
                   >
                     Comprar 1 Unidade
                   </Button>
                   <Button
                     onClick={() => handleCheckout('double')}
-                    className="bg-amber-500 hover:bg-amber-600 text-white py-3"
+                    className="text-white py-3" style={{ backgroundColor: '#6C5E5E' }} onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#5A4D4D'} onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#6C5E5E'}
                   >
                     Comprar 2 Unidades
                   </Button>
@@ -205,9 +254,10 @@ export default function Home() {
                       onClick={() => setSelectedColor(color.value)}
                       className={`relative p-4 rounded-lg border-2 transition-all ${
                         selectedColor === color.value 
-                          ? 'border-amber-500 ring-2 ring-amber-200' 
+                          ? 'ring-2' 
                           : 'border-gray-200 hover:border-gray-300'
                       }`}
+                      style={selectedColor === color.value ? { borderColor: '#6C5E5E', boxShadow: '0 0 0 2px rgba(108, 94, 94, 0.2)' } : {}}
                     >
                       <div 
                         className="w-10 h-10 rounded-full mx-auto mb-2"
@@ -218,7 +268,7 @@ export default function Home() {
                       />
                       <span className="text-xs font-medium text-gray-900 block text-center">{color.name}</span>
                       {selectedColor === color.value && (
-                        <div className="absolute -top-1 -right-1 w-5 h-5 bg-amber-500 rounded-full flex items-center justify-center">
+                        <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center" style={{ backgroundColor: '#6C5E5E' }}>
                           <Check className="w-3 h-3 text-white" />
                         </div>
                       )}
@@ -232,7 +282,7 @@ export default function Home() {
                 onClick={() => handleCheckout('single')}
                 disabled={!selectedModel}
                 size="lg"
-                className="w-full bg-amber-500 hover:bg-amber-600 text-white text-lg py-6 disabled:opacity-50"
+                className="w-full text-white text-lg py-6 disabled:opacity-50" style={{ backgroundColor: '#6C5E5E' }} onMouseEnter={(e) => { if (!e.currentTarget.disabled) e.currentTarget.style.backgroundColor = '#5A4D4D' }} onMouseLeave={(e) => { if (!e.currentTarget.disabled) e.currentTarget.style.backgroundColor = '#6C5E5E' }}
               >
                 <ShoppingBag className="w-5 h-5 mr-2" />
                 {selectedModel ? 'Adicionar ao Carrinho - R$ 79,90' : 'Selecione um modelo'}
@@ -283,11 +333,12 @@ export default function Home() {
                           }}
                           className={`p-3 rounded-lg border-2 text-left transition-all ${
                             selectedModel === model 
-                              ? 'border-amber-500 bg-amber-50' 
+                              ? '' 
                               : 'border-gray-200 hover:border-gray-300'
                           }`}
+                          style={selectedModel === model ? { backgroundColor: '#F5F3F2', borderColor: '#6C5E5E' } : {}}
                         >
-                          <span className={`font-medium ${selectedModel === model ? 'text-amber-700' : 'text-gray-700'}`}>
+                          <span className={`font-medium ${selectedModel === model ? '' : 'text-gray-700'}`} style={selectedModel === model ? { color: '#6C5E5E' } : {}}>
                             {model}
                           </span>
                         </button>
@@ -304,33 +355,122 @@ export default function Home() {
       {/* Section 2: Product Description */}
       <section ref={descriptionRef} className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-4xl font-bold text-gray-900 mb-12 text-center">Descrição do Produto</h2>
-          
           <div className="prose prose-lg max-w-none">
-            <div className="grid lg:grid-cols-2 gap-12 items-center mb-12">
-              <div>
-                <Image
-                  src="/5640-2.png"
-                  alt="Capa Fosca AG"
-                  width={600}
-                  height={800}
-                  className="w-full rounded-2xl"
-                />
-              </div>
-              <div className="space-y-4 text-gray-700 leading-relaxed">
-                <p className="text-xl">
-                  Você já imaginou <strong>seguir um iPhone 17 nas mãos</strong> e sentir os olhares curiosos por onde passa?
-                </p>
-                <p>
-                  Com esta capinha premium, isso é possível.
-                </p>
-                <p>
-                  Feita em <strong>vidro fosco de alta qualidade</strong>, ela reproduz com perfeição o design do novo iPhone 17, dando a quem a usa a mesma presença marcante, aquele ar de exclusividade que chama atenção na balada, no bar ou em qualquer lugar.
+            {/* Hero Section - Main Message */}
+            <div className="mb-16">
+              <h3 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-6 text-center">
+                Transforme seu iPhone no novo iPhone 17
+              </h3>
+              <div className="flex items-start gap-3 mb-6 max-w-4xl mx-auto">
+                <Check className="w-6 h-6 flex-shrink-0 mt-1" style={{ color: '#6C5E5E' }} />
+                <p className="text-lg text-gray-700 leading-relaxed">
+                  Desenvolvida com acabamento premium inspirado diretamente no novo design da Apple, a King Pro transforma qualquer iPhone (13, 14, 15 ou 16) no visual idêntico ao iPhone 17.
                 </p>
               </div>
             </div>
 
-            <div className="space-y-6 text-gray-700 leading-relaxed mb-12">
+            {/* Promotional Image 1 */}
+            <div className="mb-16">
+              <div className="relative w-full rounded-3xl overflow-hidden shadow-2xl">
+                <Image
+                  src="/sg-11134201-821f3-mh785942r8y346.webp"
+                  alt="King Pro - Transforme seu iPhone"
+                  width={1200}
+                  height={800}
+                  className="w-full h-auto"
+                />
+              </div>
+            </div>
+
+            {/* Key Message */}
+            <div className="mb-16 text-center">
+              <p className="text-2xl lg:text-3xl font-bold text-gray-900 mb-4">
+                Você nem percebeu que isso é uma Case, as pessoas também não!
+              </p>
+              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                A King Pro foi desenvolvida para quem deseja chamar atenção gastando muito pouco!
+              </p>
+            </div>
+
+            {/* Promotional Image 2 */}
+            <div className="mb-16">
+              <div className="relative w-full rounded-3xl overflow-hidden shadow-2xl">
+                <Image
+                  src="/sg-11134201-822x4-mhzwac6rte6e7e.webp"
+                  alt="King Pro - Design Premium"
+                  width={1200}
+                  height={800}
+                  className="w-full h-auto"
+                />
+              </div>
+            </div>
+
+            {/* Features Section */}
+            <div className="mb-16">
+              <h3 className="text-3xl font-bold text-gray-900 mb-8 text-center">Características Premium</h3>
+              <div className="grid md:grid-cols-2 gap-8">
+                <div className="space-y-4">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#F5F3F2' }}>
+                      <Shield className="w-6 h-6" style={{ color: '#6C5E5E' }} />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-gray-900 mb-2">Protetor de Lentes</h4>
+                      <p className="text-gray-600 leading-relaxed">
+                        Proteção completa para o módulo de câmera, mantendo suas lentes seguras e sem riscos.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#F5F3F2' }}>
+                      <Sparkles className="w-6 h-6" style={{ color: '#6C5E5E' }} />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-gray-900 mb-2">Material de Titânio</h4>
+                      <p className="text-gray-600 leading-relaxed">
+                        Acabamento premium com visual metálico que reproduz fielmente o design do iPhone 17.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#F5F3F2' }}>
+                      <Shield className="w-6 h-6" style={{ color: '#6C5E5E' }} />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-gray-900 mb-2">Borda Reforçada</h4>
+                      <p className="text-gray-600 leading-relaxed">
+                        Borda reforçada que não passa impacto ao iPhone, oferecendo proteção total sem comprometer o design.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#F5F3F2' }}>
+                      <Sparkles className="w-6 h-6" style={{ color: '#6C5E5E' }} />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-gray-900 mb-2">Tecnologia MagSafe</h4>
+                      <p className="text-gray-600 leading-relaxed">
+                        Compatível com carregamento MagSafe e todos os acessórios magnéticos da Apple.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Main Story Section */}
+            <div className="mb-16 space-y-6 text-gray-700 leading-relaxed">
+              <p className="text-xl">
+                Você já imaginou <strong>seguir um iPhone 17 nas mãos</strong> e sentir os olhares curiosos por onde passa?
+              </p>
+              <p>
+                Com a King Pro, isso é possível. Feita em <strong>vidro fosco de alta qualidade</strong>, ela reproduz com perfeição o design do novo iPhone 17, dando a quem a usa a mesma presença marcante, aquele ar de exclusividade que chama atenção na balada, no bar ou em qualquer lugar.
+              </p>
               <p>
                 <strong>Mais do que uma capinha, é um símbolo de estilo e status.</strong>
               </p>
@@ -346,8 +486,8 @@ export default function Home() {
             </div>
 
             {/* Video Section */}
-            <div className="mb-12">
-              <div className="relative aspect-video bg-gray-100 rounded-2xl overflow-hidden">
+            <div className="mb-16">
+              <div className="relative aspect-video bg-gray-100 rounded-2xl overflow-hidden shadow-xl">
                 <iframe
                   src="https://www.youtube-nocookie.com/embed/VIDEO_ID_SHOPEE?autoplay=0&mute=1&controls=1"
                   className="absolute inset-0 w-full h-full"
@@ -358,23 +498,27 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="space-y-6 text-gray-700 leading-relaxed text-center">
-              <p className="text-2xl font-bold">
+            {/* Closing CTA */}
+            <div className="space-y-6 text-gray-700 leading-relaxed text-center mb-12">
+              <p className="text-2xl font-bold text-gray-900">
                 Chegou a hora de viver o hype.
               </p>
-              <p className="text-xl">
+              <p className="text-xl text-gray-600">
                 Mostre atitude. Impressione.
               </p>
-              <p className="text-2xl font-bold text-amber-600">
+              <p className="text-3xl font-bold" style={{ color: '#6C5E5E' }}>
                 Transforme seu iPhone em um 17 e o seu estilo, em um evento.
               </p>
             </div>
 
-            <div className="text-center mt-12">
+            <div className="text-center">
               <Button
                 onClick={scrollToSelector}
                 size="lg"
-                className="bg-amber-500 hover:bg-amber-600 text-white text-lg px-8 py-6"
+                className="text-white text-lg px-8 py-6"
+                style={{ backgroundColor: '#6C5E5E' }}
+                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#5A4D4D'}
+                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#6C5E5E'}
               >
                 COMPRAR AGORA
               </Button>
@@ -384,7 +528,7 @@ export default function Home() {
       </section>
 
       {/* Section 3: Testimonials */}
-      <section ref={selectorRef} className="py-20 bg-gray-50">
+      <section ref={selectorRef} className="py-20" style={{ backgroundColor: '#F5F3F2' }}>
         <div className="max-w-7xl mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -393,7 +537,7 @@ export default function Home() {
             className="text-center mb-12"
           >
             <h2 className="text-4xl font-bold text-gray-900 mb-4">O que nossos clientes dizem</h2>
-            <div className="flex items-center justify-center gap-2 text-amber-500">
+            <div className="flex items-center justify-center gap-2" style={{ color: '#6C5E5E' }}>
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-6 h-6 fill-current" />
               ))}
@@ -412,7 +556,7 @@ export default function Home() {
                 transition={{ delay: idx * 0.05 }}
                 className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100"
               >
-                <div className="flex items-center gap-1 text-amber-500 mb-3">
+                <div className="flex items-center gap-1 mb-3" style={{ color: '#6C5E5E' }}>
                   {[...Array(testimonial.rating)].map((_, i) => (
                     <Star key={i} className="w-4 h-4 fill-current" />
                   ))}
