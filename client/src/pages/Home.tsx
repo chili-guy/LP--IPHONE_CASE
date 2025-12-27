@@ -252,14 +252,14 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="relative rounded-3xl overflow-hidden aspect-[4/3] bg-black flex items-center justify-center">
+            <div className="relative rounded-3xl overflow-hidden bg-black flex items-center justify-center">
               <video 
                 src={productVideo} 
                 autoPlay 
                 loop 
                 muted 
                 playsInline 
-                className="w-full h-auto max-h-full object-contain"
+                className="w-full h-auto"
               />
             </div>
           </div>
