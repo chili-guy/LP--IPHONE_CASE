@@ -21,7 +21,6 @@ import imgOrangeBottom from "@assets/sg-11134201-822y9-mhzwad5jx3pge6_1766798957
 import imgOrangeLens from "@assets/sg-11134201-822x4-mhzwac6rte6e7e_1766798957994.webp";
 import imgOrangeBack from "@assets/sg-11134201-822ym-mhzwabgum39c09_1766798957995.webp";
 import imgMulti from "@assets/sg-11134201-821f3-mh785942r8y346_1766798957995.webp";
-import imgOrangeSilver from "@assets/sg-11134201-822y8-mhzwacsuj1dldb_1766798957995.webp";
 import textureImage from "@assets/sg-11134201-822x4-mhzwac6rte6e7e_1766798957994.webp";
 
 export default function Home() {
@@ -38,8 +37,7 @@ export default function Home() {
     imgOrangeLens,
     imgOrangeSide,
     imgOrangeBottom,
-    imgMulti,
-    imgOrangeSilver
+    imgMulti
   ];
 
   // Update main image when color is selected
