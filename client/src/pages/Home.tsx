@@ -319,13 +319,20 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               { name: "Maria Silva", model: "iPhone 14 Pro", text: "Capa perfeita! O acabamento fosco é exatamente como nas fotos. Não escorrega e protege muito bem." },
               { name: "João Santos", model: "iPhone 15", text: "Melhor custo-benefício! Aparência premium e proteção real. Já derrubei várias vezes e o celular está intacto." },
-              { name: "Ana Costa", model: "iPhone 13 Pro Max", text: "Adorei o toque suave e o visual luxuoso. Todo mundo pergunta onde comprei. Super recomendo!" }
+              { name: "Ana Costa", model: "iPhone 13 Pro Max", text: "Adorei o toque suave e o visual luxuoso. Todo mundo pergunta onde comprei. Super recomendo!" },
+              { name: "Pedro Oliveira", model: "iPhone 12 Pro", text: "Qualidade excelente! A capa encaixa perfeitamente e o acabamento fosco realmente elimina os reflexos." },
+              { name: "Carla Mendes", model: "iPhone 15 Pro Max", text: "Entrega rápida e produto de alta qualidade. Vale muito a pena pelo preço oferecido." },
+              { name: "Roberto Lima", model: "iPhone 14", text: "Material resistente e visual elegante. A proteção é completa e não interfere no uso do celular." },
+              { name: "Fernanda Souza", model: "iPhone 13", text: "Transformou completamente o visual do meu iPhone! Parece realmente um iPhone 17. Recomendo!" },
+              { name: "Lucas Almeida", model: "iPhone 15 Pro", text: "Excelente qualidade! O vidro fosco é perfeito e a proteção é top. Comprei duas unidades." },
+              { name: "Juliana Ferreira", model: "iPhone 14 Plus", text: "Produto incrível! Visual premium e proteção real. Já indiquei para várias amigas." },
+              { name: "Rafael Costa", model: "iPhone 16 Pro", text: "Melhor compra que fiz! A capa é linda, protege bem e o preço é justo. Super recomendo!" }
             ].map((review, i) => (
-              <div key={i} className="bg-secondary/20 p-8 rounded-3xl border border-border/50 space-y-4">
+              <div key={i} className="bg-secondary/20 p-8 rounded-3xl border border-border/50 space-y-4 hover:bg-secondary/30 transition-colors">
                 <div className="flex text-yellow-500">
                   {[1, 2, 3, 4, 5].map((s) => <Star key={s} className="w-3 h-3 fill-current" />)}
                 </div>
