@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/accordion";
 
 // Assets
+import logoImg from "@assets/Logo_1766799512169.png";
 import imgBlue from "@assets/sg-11134201-82301-mhzwah3ajzewd5_1766798957993.webp";
 import imgTitanium from "@assets/sg-11134201-822xs-mhzwagedbqiq99_1766798957993.webp";
 import imgSilver from "@assets/sg-11134201-822xc-mhzwaf64h53a6a_1766798957994.webp";
@@ -25,9 +26,9 @@ import textureImage from "@assets/sg-11134201-822x4-mhzwac6rte6e7e_1766798957994
 import productVideo from "@assets/sg-11110105-6v9aw-mh787nqpdami87.16000081763442919_1766799285747.mp4";
 
 export default function Home() {
-  const [selectedColor, setSelectedColor] = useState("titanium");
+  const [selectedColor, setSelectedColor] = useState("orange");
   const [selectedModel, setSelectedModel] = useState("15promax");
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [activeImageIndex, setActiveImageIndex] = useState(5); // 6th image (index 5) is imgOrangeLens
 
   const productImages = [
     imgTitanium,
@@ -45,6 +46,7 @@ export default function Home() {
   const handleColorChange = (color: string) => {
     setSelectedColor(color);
     const colorMap: Record<string, number> = {
+      orange: 5, // 6th image
       titanium: 0,
       silver: 1,
       blue: 2,
@@ -58,7 +60,7 @@ export default function Home() {
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-border/40">
         <div className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
-          <div className="font-heading font-bold text-xl tracking-tighter uppercase">AG Glass</div>
+          <img src={logoImg} alt="King Cases" className="h-10 w-auto object-contain" />
           <Button size="sm" className="rounded-full px-6 font-medium">
             Comprar Agora
           </Button>
@@ -180,12 +182,12 @@ export default function Home() {
                 <div className="space-y-3">
                   <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Cor do Acabamento</Label>
                   <RadioGroup value={selectedColor} onValueChange={handleColorChange} className="flex gap-4">
-                    {["titanium", "silver", "blue", "gold"].map((color) => {
+                    {["orange", "titanium", "silver", "blue"].map((color) => {
                       const bgColors: Record<string, string> = {
+                        orange: "bg-orange-500",
                         titanium: "bg-slate-700",
                         silver: "bg-gray-200",
-                        blue: "bg-blue-900",
-                        gold: "bg-amber-200"
+                        blue: "bg-blue-900"
                       };
                       return (
                         <div key={color} className="flex items-center space-x-2">
@@ -338,8 +340,8 @@ export default function Home() {
       {/* Footer */}
       <footer className="py-12 border-t border-border">
         <div className="container mx-auto px-4 text-center">
-          <div className="font-heading font-bold text-xl mb-4">AG GLASS</div>
-          <p className="text-sm text-muted-foreground">© 2025 AG Glass. A melhor proteção premium para seu iPhone.</p>
+          <img src={logoImg} alt="King Cases" className="h-12 w-auto object-contain mx-auto mb-4" />
+          <p className="text-sm text-muted-foreground">© 2025 King Cases. A melhor proteção premium para seu iPhone.</p>
         </div>
       </footer>
     </div>
