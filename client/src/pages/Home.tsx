@@ -230,24 +230,42 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div className="space-y-6">
-              <h2 className="text-3xl md:text-4xl font-heading font-bold">Por que escolher a AG Glass?</h2>
-              <div className="space-y-8">
-                <div className="flex gap-4">
-                  <div className="h-10 w-10 shrink-0 bg-white rounded-xl flex items-center justify-center shadow-sm">
-                    <Smartphone className="h-5 w-5 text-blue-600" />
+              <h2 className="text-3xl md:text-5xl font-heading font-bold leading-tight">
+                Design King Pro <br />
+                <span className="text-blue-600">Série 17</span>
+              </h2>
+              <div className="space-y-6">
+                <div className="flex gap-4 group">
+                  <div className="h-12 w-12 shrink-0 bg-white rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                    <Shield className="h-6 w-6 text-blue-600" />
                   </div>
-                  <div>
-                    <h3 className="font-bold text-lg">Textura de Vidro Fosco</h3>
-                    <p className="text-muted-foreground">A mesma sensação tátil do iPhone original. Suave ao toque e totalmente resistente a marcas de dedos.</p>
+                  <div className="space-y-1">
+                    <h3 className="font-bold text-xl font-heading">Protetor de Lentes 3.0</h3>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Lentes de safira sintética integradas que protegem o módulo de câmera sem perder 1% da qualidade original.
+                    </p>
                   </div>
                 </div>
-                <div className="flex gap-4">
-                  <div className="h-10 w-10 shrink-0 bg-white rounded-xl flex items-center justify-center shadow-sm">
-                    <Shield className="h-5 w-5 text-purple-600" />
+                <div className="flex gap-4 group">
+                  <div className="h-12 w-12 shrink-0 bg-white rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                    <Smartphone className="h-6 w-6 text-purple-600" />
                   </div>
-                  <div>
-                    <h3 className="font-bold text-lg">Proteção de Câmeras 3.0</h3>
-                    <p className="text-muted-foreground">Lentes de safira sintética integradas que protegem sem perder 1% da qualidade das suas fotos.</p>
+                  <div className="space-y-1">
+                    <h3 className="font-bold text-xl font-heading">Efeito Vidro Fosco</h3>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Desenvolvida para quem deseja chamar atenção. Reproduz fielmente o toque sedoso e o visual do novo iPhone 17.
+                    </p>
+                  </div>
+                </div>
+                <div className="flex gap-4 group">
+                  <div className="h-12 w-12 shrink-0 bg-white rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                    <Zap className="h-6 w-6 text-amber-500" />
+                  </div>
+                  <div className="space-y-1">
+                    <h3 className="font-bold text-xl font-heading">Tecnologia MagSafe</h3>
+                    <p className="text-muted-foreground leading-relaxed">
+                      Borda reforçada com ímãs de alta potência para carregamento ultra rápido e compatibilidade total com acessórios.
+                    </p>
                   </div>
                 </div>
               </div>
