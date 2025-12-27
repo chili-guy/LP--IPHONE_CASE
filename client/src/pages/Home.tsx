@@ -29,6 +29,21 @@ export default function Home() {
   const [selectedColor, setSelectedColor] = useState("orange");
   const [selectedModel, setSelectedModel] = useState("15promax");
   const [activeImageIndex, setActiveImageIndex] = useState(5); // 6th image (index 5) is imgOrangeLens
+  const [showModelSelector, setShowModelSelector] = useState(false);
+
+  // Links de checkout por cor
+  const checkoutLinks: Record<string, string> = {
+    orange: "https://seguro.kingcases.shop/api/public/shopify?product=2492063566626&store=24920",
+    titanium: "https://seguro.kingcases.shop/api/public/shopify?product=2492033225414&store=24920",
+    gold: "https://seguro.kingcases.shop/api/public/shopify?product=2492072849979&store=24920",
+    blue: "https://seguro.kingcases.shop/api/public/shopify?product=2492094435684&store=24920",
+  };
+  
+  const checkoutTwoUnits = "https://seguro.kingcases.shop/checkout/Z-26YCZ12P4E25";
+
+  const getCheckoutLink = () => {
+    return checkoutLinks[selectedColor] || checkoutLinks.orange;
+  };
 
   const productImages = [
     imgTitanium,
@@ -48,9 +63,8 @@ export default function Home() {
     const colorMap: Record<string, number> = {
       orange: 5, // 6th image
       titanium: 0,
-      silver: 1,
-      blue: 2,
-      gold: 3
+      gold: 3,
+      blue: 2
     };
     setActiveImageIndex(colorMap[color] ?? 0);
   };
@@ -59,18 +73,22 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-border/40">
-        <div className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
-          <img src={logoImg} alt="King Cases" className="h-10 w-auto object-contain" />
-          <Button size="sm" className="rounded-full px-6 font-medium">
+        <div className="container mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
+          <img src={logoImg} alt="King Cases" className="h-28 w-auto object-contain" />
+          <Button 
+            size="sm" 
+            className="rounded-full px-6 font-medium"
+            onClick={() => window.open(getCheckoutLink(), '_blank')}
+          >
             Comprar Agora
           </Button>
         </div>
       </nav>
 
       {/* Hero + Buy Section (Combined at top) */}
-      <section id="buy-section" className="relative pt-24 pb-12 md:pt-32 md:pb-20">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-start">
+      <section id="buy-section" className="relative pt-32 pb-12 md:pt-40 md:pb-20">
+        <div className="container mx-auto px-4 md:px-6 max-w-6xl">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
             {/* Left: Product Visuals */}
             <div className="space-y-4">
               <motion.div
@@ -128,65 +146,106 @@ export default function Home() {
             </div>
 
             {/* Right: Copy + Selection */}
-            <div className="space-y-8">
+            <div className="space-y-6">
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6 }}
-                className="space-y-4"
+                className="space-y-5"
               >
-                <div className="flex items-center gap-2 text-yellow-500">
-                  <div className="flex">
-                    {[1, 2, 3, 4, 5].map((s) => <Star key={s} className="w-4 h-4 fill-current" />)}
-                  </div>
-                  <span className="text-sm font-medium text-muted-foreground">(2.847 avaliações)</span>
-                </div>
-                
-                <h1 className="text-4xl md:text-5xl font-heading font-bold tracking-tighter leading-tight">
-                  Capa AG Glass Premium <br />
-                  <span className="text-muted-foreground uppercase text-2xl md:text-3xl tracking-normal">Efeito Titanium 16</span>
+                <h1 className="text-2xl md:text-3xl font-heading font-bold leading-tight">
+                  Transforme seu telefone em um IPHONE 17
                 </h1>
                 
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  Transforme seu iPhone com a exclusividade do vidro fosco AG. Design ultra-fino, proteção de nível militar e o toque sedoso que você merece.
+                <p className="text-base text-muted-foreground leading-relaxed text-justify">
+                  Capinha de Vidro Fosco com alta qualidade e ultra resistente.
                 </p>
 
+                <div className="flex items-center gap-2 text-yellow-500">
+                  <div className="flex">
+                    {[1, 2, 3, 4, 5].map((s) => <Star key={s} className="w-5 h-5 fill-current" />)}
+                  </div>
+                  <span className="text-base font-semibold text-foreground">4.9</span>
+                  <span className="text-sm font-medium text-muted-foreground">(2.847 avaliações)</span>
+                </div>
+
                 <div className="flex items-center gap-4 py-2">
-                  <span className="text-3xl font-bold text-blue-600">R$ 79,90</span>
+                  <span className="text-3xl md:text-4xl font-bold text-blue-600">R$ 79,90</span>
                   <span className="text-xl text-muted-foreground line-through">R$ 139,90</span>
-                  <span className="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full">42% OFF</span>
+                  <span className="bg-green-100 text-green-700 text-sm font-bold px-3 py-1.5 rounded-full">42% OFF</span>
                 </div>
               </motion.div>
 
+              {/* Promoção Box */}
+              <div className="bg-yellow-50 border-2 border-yellow-400 p-5 rounded-xl">
+                <p className="text-sm md:text-base font-semibold text-yellow-900 mb-4">
+                  Leve mais uma capinha com mais 50% de desconto no segundo modelo.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <Button 
+                    size="lg" 
+                    className="flex-1 bg-blue-900 hover:bg-blue-800 text-white rounded-lg h-12 text-sm md:text-base font-bold"
+                    onClick={() => window.open(getCheckoutLink(), '_blank')}
+                  >
+                    Comprar 1 Unidade
+                  </Button>
+                  <Button 
+                    size="lg" 
+                    className="flex-1 bg-orange-500 hover:bg-orange-600 text-white rounded-lg h-12 text-sm md:text-base font-bold"
+                    onClick={() => window.open(checkoutTwoUnits, '_blank')}
+                  >
+                    Comprar 2 Unidades
+                  </Button>
+                </div>
+              </div>
+
               {/* Selection Logic */}
-              <div className="space-y-6 pt-4 border-t border-border">
+              <div className="space-y-4 pt-4 border-t border-border">
                 <div className="space-y-3">
-                  <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Modelo do iPhone</Label>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    {["15 Pro Max", "15 Pro", "15", "14 Pro Max", "14 Pro", "13 Pro Max"].map((model) => (
-                      <button
-                        key={model}
-                        onClick={() => setSelectedModel(model.toLowerCase().replace(/\s/g, ''))}
-                        className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-all ${
-                          selectedModel === model.toLowerCase().replace(/\s/g, '')
-                            ? "border-blue-500 bg-blue-50 text-blue-700 ring-2 ring-blue-500/20"
-                            : "border-border hover:border-foreground/30 bg-background"
-                        }`}
-                      >
-                        {model}
-                      </button>
-                    ))}
+                  <div 
+                    onClick={() => setShowModelSelector(!showModelSelector)}
+                    className="bg-white border-2 border-gray-300 rounded-xl p-4 flex items-center justify-between cursor-pointer hover:border-blue-500 transition-colors"
+                  >
+                    <div>
+                      <p className="text-sm font-medium text-muted-foreground mb-1">Selecione seu iPhone</p>
+                      <p className="text-base font-semibold text-foreground">
+                        {selectedModel ? ["15 Pro Max", "15 Pro", "15", "14 Pro Max", "14 Pro", "13 Pro Max"].find(m => m.toLowerCase().replace(/\s/g, '') === selectedModel) || "Toque para selecionar" : "Toque para selecionar"}
+                      </p>
+                    </div>
+                    <ChevronRight className={`w-5 h-5 text-muted-foreground transition-transform ${showModelSelector ? 'rotate-90' : ''}`} />
                   </div>
+                  
+                  {/* Model Selection Dropdown */}
+                  {showModelSelector && (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3">
+                      {["15 Pro Max", "15 Pro", "15", "14 Pro Max", "14 Pro", "13 Pro Max"].map((model) => (
+                        <button
+                          key={model}
+                          onClick={() => {
+                            setSelectedModel(model.toLowerCase().replace(/\s/g, ''));
+                            setShowModelSelector(false);
+                          }}
+                          className={`px-4 py-2.5 rounded-xl text-sm font-medium border transition-all ${
+                            selectedModel === model.toLowerCase().replace(/\s/g, '')
+                              ? "border-blue-500 bg-blue-50 text-blue-700 ring-2 ring-blue-500/20"
+                              : "border-border hover:border-foreground/30 bg-background"
+                          }`}
+                        >
+                          {model}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 <div className="space-y-3">
                   <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Cor do Acabamento</Label>
                   <RadioGroup value={selectedColor} onValueChange={handleColorChange} className="flex gap-4">
-                    {["orange", "titanium", "silver", "blue"].map((color) => {
+                    {["orange", "titanium", "gold", "blue"].map((color) => {
                       const bgColors: Record<string, string> = {
                         orange: "bg-orange-500",
                         titanium: "bg-slate-700",
-                        silver: "bg-gray-200",
+                        gold: "bg-yellow-400",
                         blue: "bg-blue-900"
                       };
                       return (
@@ -203,20 +262,8 @@ export default function Home() {
                     })}
                   </RadioGroup>
                 </div>
-
-                <div className="bg-blue-50/50 border border-blue-100 p-4 rounded-2xl flex items-start gap-3">
-                  <Zap className="h-5 w-5 text-blue-600 mt-0.5" />
-                  <p className="text-sm text-blue-800 leading-tight">
-                    <span className="font-bold">OFERTA:</span> Leve a 2ª unidade com <span className="font-bold">50% DE DESCONTO</span>. 
-                  </p>
-                </div>
-
-                <Button size="lg" className="w-full rounded-2xl h-14 text-lg font-bold shadow-xl shadow-blue-500/20">
-                  Comprar Agora
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
                 
-                <div className="flex justify-between items-center text-[10px] uppercase font-bold tracking-widest text-muted-foreground px-2">
+                <div className="flex justify-between items-center text-[10px] uppercase font-bold tracking-widest text-muted-foreground px-2 pt-2">
                   <span className="flex items-center gap-1"><Shield className="w-3 h-3" /> Frete Grátis</span>
                   <span className="flex items-center gap-1"><Check className="w-3 h-3" /> 30 Dias Garantia</span>
                   <span className="flex items-center gap-1"><Zap className="w-3 h-3" /> Envio Imediato</span>
@@ -367,7 +414,7 @@ export default function Home() {
       {/* Footer */}
       <footer className="py-12 border-t border-border">
         <div className="container mx-auto px-4 text-center">
-          <img src={logoImg} alt="King Cases" className="h-12 w-auto object-contain mx-auto mb-4" />
+          <img src={logoImg} alt="King Cases" className="h-32 w-auto object-contain mx-auto mb-4" />
           <p className="text-sm text-muted-foreground">© 2025 King Cases. A melhor proteção premium para seu iPhone.</p>
         </div>
       </footer>
