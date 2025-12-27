@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Star, Shield, Smartphone, Zap, Check, ArrowRight } from "lucide-react";
+import { Star, Shield, Smartphone, Zap, Check, ArrowRight, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
@@ -16,17 +16,42 @@ import imgBlue from "@assets/sg-11134201-82301-mhzwah3ajzewd5_1766798957993.webp
 import imgTitanium from "@assets/sg-11134201-822xs-mhzwagedbqiq99_1766798957993.webp";
 import imgSilver from "@assets/sg-11134201-822xc-mhzwaf64h53a6a_1766798957994.webp";
 import imgGold from "@assets/sg-11134201-822xg-mhzwaefxa8sl4f_1766798957994.webp";
+import imgOrangeSide from "@assets/sg-11134201-822xs-mhzwadueyosl9d_1766798957994.webp";
+import imgOrangeBottom from "@assets/sg-11134201-822y9-mhzwad5jx3pge6_1766798957994.webp";
+import imgOrangeLens from "@assets/sg-11134201-822x4-mhzwac6rte6e7e_1766798957994.webp";
+import imgOrangeBack from "@assets/sg-11134201-822ym-mhzwabgum39c09_1766798957995.webp";
+import imgMulti from "@assets/sg-11134201-821f3-mh785942r8y346_1766798957995.webp";
+import imgOrangeSilver from "@assets/sg-11134201-822y8-mhzwacsuj1dldb_1766798957995.webp";
 import textureImage from "@assets/sg-11134201-822x4-mhzwac6rte6e7e_1766798957994.webp";
 
 export default function Home() {
   const [selectedColor, setSelectedColor] = useState("titanium");
   const [selectedModel, setSelectedModel] = useState("15promax");
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
 
-  const colorImages: Record<string, string> = {
-    titanium: imgTitanium,
-    silver: imgSilver,
-    blue: imgBlue,
-    gold: imgGold
+  const productImages = [
+    imgTitanium,
+    imgSilver,
+    imgBlue,
+    imgGold,
+    imgOrangeBack,
+    imgOrangeLens,
+    imgOrangeSide,
+    imgOrangeBottom,
+    imgMulti,
+    imgOrangeSilver
+  ];
+
+  // Update main image when color is selected
+  const handleColorChange = (color: string) => {
+    setSelectedColor(color);
+    const colorMap: Record<string, number> = {
+      titanium: 0,
+      silver: 1,
+      blue: 2,
+      gold: 3
+    };
+    setActiveImageIndex(colorMap[color] ?? 0);
   };
 
   return (
@@ -46,29 +71,60 @@ export default function Home() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-start">
             {/* Left: Product Visuals */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
-              className="relative aspect-square bg-secondary/10 rounded-[2.5rem] overflow-hidden flex items-center justify-center p-0 border border-border/30"
-            >
-              <AnimatePresence mode="wait">
-                <motion.img 
-                  key={selectedColor}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.4, ease: "easeOut" }}
-                  src={colorImages[selectedColor]}
-                  alt={`iPhone Case ${selectedColor}`}
-                  className="w-full h-full object-cover z-10"
-                />
-              </AnimatePresence>
-              <div className="absolute bottom-6 left-6 flex gap-2 z-20">
-                <div className="bg-blue-600 text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-lg">Pronta Entrega</div>
-                <div className="bg-white text-black px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-lg">9H Glass</div>
+            <div className="space-y-4">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8 }}
+                className="relative aspect-square bg-secondary/10 rounded-[2.5rem] overflow-hidden flex items-center justify-center p-0 border border-border/30 shadow-2xl"
+              >
+                <AnimatePresence mode="wait">
+                  <motion.img 
+                    key={activeImageIndex}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    transition={{ duration: 0.4, ease: "easeOut" }}
+                    src={productImages[activeImageIndex]}
+                    alt="iPhone Case Detail"
+                    className="w-full h-full object-cover z-10"
+                  />
+                </AnimatePresence>
+                <div className="absolute bottom-6 left-6 flex gap-2 z-20">
+                  <div className="bg-blue-600 text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-lg">Pronta Entrega</div>
+                  <div className="bg-white text-black px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-lg">9H Glass</div>
+                </div>
+                
+                {/* Navigation Arrows */}
+                <button 
+                  onClick={() => setActiveImageIndex((prev) => (prev > 0 ? prev - 1 : productImages.length - 1))}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 z-30 bg-white/20 hover:bg-white/40 backdrop-blur-md p-2 rounded-full transition-all border border-white/30"
+                >
+                  <ChevronRight className="w-5 h-5 rotate-180" />
+                </button>
+                <button 
+                  onClick={() => setActiveImageIndex((prev) => (prev < productImages.length - 1 ? prev + 1 : 0))}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 z-30 bg-white/20 hover:bg-white/40 backdrop-blur-md p-2 rounded-full transition-all border border-white/30"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
+              </motion.div>
+
+              {/* Thumbnails */}
+              <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide px-1">
+                {productImages.map((img, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => setActiveImageIndex(idx)}
+                    className={`relative min-w-[80px] h-[80px] rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
+                      activeImageIndex === idx ? "border-blue-500 ring-2 ring-blue-500/20 scale-95" : "border-transparent opacity-60 hover:opacity-100"
+                    }`}
+                  >
+                    <img src={img} alt={`Thumbnail ${idx}`} className="w-full h-full object-cover" />
+                  </button>
+                ))}
               </div>
-            </motion.div>
+            </div>
 
             {/* Right: Copy + Selection */}
             <div className="space-y-8">
@@ -124,7 +180,7 @@ export default function Home() {
 
                 <div className="space-y-3">
                   <Label className="text-sm font-bold uppercase tracking-wider text-muted-foreground">Cor do Acabamento</Label>
-                  <RadioGroup value={selectedColor} onValueChange={setSelectedColor} className="flex gap-4">
+                  <RadioGroup value={selectedColor} onValueChange={handleColorChange} className="flex gap-4">
                     {["titanium", "silver", "blue", "gold"].map((color) => {
                       const bgColors: Record<string, string> = {
                         titanium: "bg-slate-700",
