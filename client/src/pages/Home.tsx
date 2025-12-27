@@ -22,6 +22,7 @@ import imgOrangeLens from "@assets/sg-11134201-822x4-mhzwac6rte6e7e_176679895799
 import imgOrangeBack from "@assets/sg-11134201-822ym-mhzwabgum39c09_1766798957995.webp";
 import imgMulti from "@assets/sg-11134201-821f3-mh785942r8y346_1766798957995.webp";
 import textureImage from "@assets/sg-11134201-822x4-mhzwac6rte6e7e_1766798957994.webp";
+import productVideo from "@assets/sg-11110105-6v9aw-mh787nqpdami87.16000081763442919_1766799285747.mp4";
 
 export default function Home() {
   const [selectedColor, setSelectedColor] = useState("titanium");
@@ -251,8 +252,15 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="relative rounded-3xl overflow-hidden aspect-[4/3]">
-              <img src={textureImage} alt="Detalle Textura" className="object-cover w-full h-full" />
+            <div className="relative rounded-3xl overflow-hidden aspect-[4/3] bg-black">
+              <video 
+                src={productVideo} 
+                autoPlay 
+                loop 
+                muted 
+                playsInline 
+                className="w-full h-full object-cover"
+              />
             </div>
           </div>
         </div>
