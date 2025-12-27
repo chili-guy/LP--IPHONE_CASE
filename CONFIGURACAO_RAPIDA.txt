@@ -1,0 +1,27 @@
+═══════════════════════════════════════════════════════════════
+  CONFIGURAÇÃO RÁPIDA - HOSTINGER
+═══════════════════════════════════════════════════════════════
+
+Na tela de configuração da Hostinger, preencha assim:
+
+┌─────────────────────────────────────────────────────────────┐
+│ Configuração predefinida:  Next.js                         │
+│ Branch:                    master (ou main)                │
+│ Versão do node:            18.x ou 20.x                   │
+│ Diretório raiz:            ./                              │
+│ Comando de construção:     npm run build                   │
+│ Diretório de saída:        out  ← MUITO IMPORTANTE!       │
+│ Gerenciador de pacotes:    npm                             │
+└─────────────────────────────────────────────────────────────┘
+
+⚠️  ATENÇÃO: O diretório de saída deve ser "out" (não ".next")!
+
+═══════════════════════════════════════════════════════════════
+
+Se estiver vendo "rest-express" ou "vite" no build:
+→ Verifique se o package.json correto está na raiz
+→ Limpe arquivos antigos no servidor
+→ Faça upload novamente do projeto correto
+
+═══════════════════════════════════════════════════════════════
+

@@ -1,0 +1,53 @@
+═══════════════════════════════════════════════════════════════
+  CHECKLIST DE DEPLOY - HOSTINGER
+═══════════════════════════════════════════════════════════════
+
+✅ PREPARAÇÃO LOCAL
+───────────────────────────────────────────────────────────────
+[ ] Node.js 18+ instalado
+[ ] Dependências instaladas (npm install)
+[ ] Build executado com sucesso (npm run build)
+[ ] Pasta 'out' foi criada
+[ ] Arquivo .htaccess copiado para pasta 'out'
+
+✅ ESTRUTURA DA PASTA 'out'
+───────────────────────────────────────────────────────────────
+[ ] index.html presente
+[ ] .htaccess presente
+[ ] Pasta _next/ presente
+[ ] Todas as imagens presentes
+[ ] Pasta product/ presente (se existir)
+
+✅ UPLOAD NA HOSTINGER
+───────────────────────────────────────────────────────────────
+[ ] Acessei o File Manager
+[ ] Naveguei até public_html
+[ ] Fiz backup dos arquivos antigos (se houver)
+[ ] Fiz upload de TODOS os arquivos da pasta 'out'
+[ ] Incluí o arquivo .htaccess no upload
+
+✅ PERMISSÕES
+───────────────────────────────────────────────────────────────
+[ ] Arquivos configurados com permissão 644
+[ ] Pastas configuradas com permissão 755
+[ ] .htaccess com permissão 644
+
+✅ TESTES
+───────────────────────────────────────────────────────────────
+[ ] Site acessível no navegador
+[ ] Página principal carrega corretamente
+[ ] Imagens aparecem
+[ ] JavaScript funciona (sem erros no console)
+[ ] Navegação entre páginas funciona
+[ ] Sem erros 403 ou 404
+
+═══════════════════════════════════════════════════════════════
+  COMANDOS RÁPIDOS
+═══════════════════════════════════════════════════════════════
+
+npm install          → Instalar dependências
+npm run build        → Gerar build estático
+cp .htaccess out/    → Copiar .htaccess para pasta out
+
+═══════════════════════════════════════════════════════════════
+

@@ -1,10 +1,19 @@
 RewriteEngine On
 RewriteBase /
 
-# Handle Next.js routing
+# Handle Next.js static export routing
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)$ /index.html [L]
+RewriteCond %{REQUEST_URI} !^/\.well-known
+RewriteRule ^(.*)$ /$1.html [L]
+
+# Remove .html extension from URLs
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^(.*)\.html$ /$1 [R=301,L]
+
+# Default index
+DirectoryIndex index.html
 
 # Enable compression
 <IfModule mod_deflate.c>
@@ -23,3 +32,9 @@ RewriteRule ^(.*)$ /index.html [L]
   ExpiresByType application/javascript "access plus 1 month"
 </IfModule>
 
+# Security headers
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set X-XSS-Protection "1; mode=block"
+</IfModule>

@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node .hostinger-build-check.js && next build",
+    "build:hostinger": "node .hostinger-build-check.js && next build && cp .htaccess out/ 2>/dev/null || true",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "postbuild": "cp .htaccess out/ 2>/dev/null || true"
   },
   "dependencies": {
     "clsx": "^2.0.0",

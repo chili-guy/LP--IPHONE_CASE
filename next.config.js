@@ -1,7 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'standalone',
+  output: 'export',
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
@@ -11,6 +12,7 @@ const nextConfig = {
       },
     ],
   },
+  trailingSlash: true,
 }
 
 module.exports = nextConfig
