@@ -231,42 +231,62 @@ export default function Home() {
       <section className="py-20 bg-secondary/30">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div className="space-y-6">
-              <h2 className="text-3xl md:text-5xl font-heading font-bold leading-tight">
-                Design King Pro <br />
-                <span className="text-blue-600">Série 17</span>
-              </h2>
-              <div className="space-y-6">
-                <div className="flex gap-4 group">
-                  <div className="h-12 w-12 shrink-0 bg-white rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
-                    <Shield className="h-6 w-6 text-blue-600" />
+            <div className="space-y-8">
+              <div className="space-y-4">
+                <h2 className="text-3xl md:text-5xl font-heading font-bold leading-tight">
+                  Design King Pro <br />
+                  <span className="text-blue-600">Série 17 Premium</span>
+                </h2>
+                <p className="text-muted-foreground leading-relaxed">
+                  A King Pro não é apenas uma capa, é uma evolução completa para o seu iPhone. Desenvolvida com engenharia de precisão, ela combina a estética futurista do novo design da Apple com uma proteção que redefine os padrões do mercado.
+                </p>
+              </div>
+
+              <div className="grid gap-8">
+                <div className="flex gap-5 group">
+                  <div className="h-14 w-14 shrink-0 bg-white rounded-2xl flex items-center justify-center shadow-md group-hover:shadow-lg group-hover:scale-110 transition-all duration-300">
+                    <Shield className="h-7 w-7 text-blue-600" />
                   </div>
-                  <div className="space-y-1">
-                    <h3 className="font-bold text-xl font-heading">Protetor de Lentes 3.0</h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      Lentes de safira sintética integradas que protegem o módulo de câmera sem perder 1% da qualidade original.
+                  <div className="space-y-2">
+                    <h3 className="font-bold text-xl font-heading">Protetor de Lentes de Safira 3.0</h3>
+                    <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                      Diferente de capas comuns, a King Pro possui proteção individual para cada lente. Utilizamos vidro de safira sintética de alta transparência que protege contra riscos, poeira e impactos diretos, garantindo que suas fotos e vídeos mantenham 100% da nitidez original sem reflexos indesejados.
                     </p>
                   </div>
                 </div>
-                <div className="flex gap-4 group">
-                  <div className="h-12 w-12 shrink-0 bg-white rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
-                    <Smartphone className="h-6 w-6 text-purple-600" />
+
+                <div className="flex gap-5 group">
+                  <div className="h-14 w-14 shrink-0 bg-white rounded-2xl flex items-center justify-center shadow-md group-hover:shadow-lg group-hover:scale-110 transition-all duration-300">
+                    <Smartphone className="h-7 w-7 text-purple-600" />
                   </div>
-                  <div className="space-y-1">
-                    <h3 className="font-bold text-xl font-heading">Efeito Vidro Fosco</h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      Desenvolvida para quem deseja chamar atenção. Reproduz fielmente o toque sedoso e o visual do novo iPhone 17.
+                  <div className="space-y-2">
+                    <h3 className="font-bold text-xl font-heading">Acabamento em Vidro Fosco AG</h3>
+                    <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                      Sinta a exclusividade em cada toque. Nossa tecnologia AG Glass (Anti-Glare) reproduz o acabamento acetinado do iPhone 17. O vidro temperado 9H na traseira é oleofóbico, o que significa que é totalmente resistente a marcas de dedos, oleosidade e riscos, mantendo o visual de novo por muito mais tempo.
                     </p>
                   </div>
                 </div>
-                <div className="flex gap-4 group">
-                  <div className="h-12 w-12 shrink-0 bg-white rounded-2xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
-                    <Zap className="h-6 w-6 text-amber-500" />
+
+                <div className="flex gap-5 group">
+                  <div className="h-14 w-14 shrink-0 bg-white rounded-2xl flex items-center justify-center shadow-md group-hover:shadow-lg group-hover:scale-110 transition-all duration-300">
+                    <Zap className="h-7 w-7 text-amber-500" />
                   </div>
-                  <div className="space-y-1">
-                    <h3 className="font-bold text-xl font-heading">Tecnologia MagSafe</h3>
-                    <p className="text-muted-foreground leading-relaxed">
-                      Borda reforçada com ímãs de alta potência para carregamento ultra rápido e compatibilidade total com acessórios.
+                  <div className="space-y-2">
+                    <h3 className="font-bold text-xl font-heading">Tecnologia MagSafe Blindada</h3>
+                    <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                      Equipada com um anel de 38 ímãs de neodímio N52, a King Pro oferece uma conexão magnética 2x mais forte que as capas convencionais. Carregue seu iPhone sem fios com máxima velocidade e utilize qualquer acessório MagSafe com a segurança de que ele não irá se soltar, mesmo em movimento.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex gap-5 group">
+                  <div className="h-14 w-14 shrink-0 bg-white rounded-2xl flex items-center justify-center shadow-md group-hover:shadow-lg group-hover:scale-110 transition-all duration-300">
+                    <Shield className="h-7 w-7 text-green-600" />
+                  </div>
+                  <div className="space-y-2">
+                    <h3 className="font-bold text-xl font-heading">Bordas de Absorção de Impacto</h3>
+                    <p className="text-muted-foreground leading-relaxed text-sm md:text-base">
+                      A moldura lateral é construída em polímero elástico de alta densidade que absorve até 98% da força de um impacto. O design ultra-fino esconde uma engenharia de proteção de nível militar, garantindo que seu iPhone sobreviva a quedas de até 2 metros de altura sem danos.
                     </p>
                   </div>
                 </div>
