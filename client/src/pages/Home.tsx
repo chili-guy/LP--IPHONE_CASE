@@ -12,11 +12,11 @@ import {
 } from "@/components/ui/accordion";
 
 // Assets
-import imgTitanium from "@assets/generated_images/natural_titanium_iphone_case_back_view_isolated.png";
-import imgSilver from "@assets/generated_images/silver_white_iphone_case_side_angle_isolated.png";
-import imgBlue from "@assets/generated_images/deep_blue_iphone_case_floating_isolated.png";
-import imgGold from "@assets/generated_images/soft_gold_iphone_case_back_view_isolated.png";
-import textureImage from "@assets/generated_images/close_up_matte_glass_texture_detail.png";
+import imgBlue from "@assets/sg-11134201-82301-mhzwah3ajzewd5_1766798957993.webp";
+import imgTitanium from "@assets/sg-11134201-822xs-mhzwagedbqiq99_1766798957993.webp";
+import imgSilver from "@assets/sg-11134201-822xc-mhzwaf64h53a6a_1766798957994.webp";
+import imgGold from "@assets/sg-11134201-822xg-mhzwaefxa8sl4f_1766798957994.webp";
+import textureImage from "@assets/sg-11134201-822x4-mhzwac6rte6e7e_1766798957994.webp";
 
 export default function Home() {
   const [selectedColor, setSelectedColor] = useState("titanium");
@@ -34,7 +34,7 @@ export default function Home() {
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-border/40">
         <div className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
-          <div className="font-heading font-bold text-xl tracking-tighter">AG GLASS</div>
+          <div className="font-heading font-bold text-xl tracking-tighter uppercase">AG Glass</div>
           <Button size="sm" className="rounded-full px-6 font-medium">
             Comprar Agora
           </Button>
@@ -50,24 +50,23 @@ export default function Home() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8 }}
-              className="relative aspect-square bg-secondary/10 rounded-[2.5rem] overflow-hidden flex items-center justify-center p-4 md:p-8 border border-border/30"
+              className="relative aspect-square bg-secondary/10 rounded-[2.5rem] overflow-hidden flex items-center justify-center p-0 border border-border/30"
             >
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white to-transparent opacity-30"></div>
               <AnimatePresence mode="wait">
                 <motion.img 
                   key={selectedColor}
-                  initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
-                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                  exit={{ opacity: 0, scale: 1.1, rotate: 5 }}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: -20 }}
                   transition={{ duration: 0.4, ease: "easeOut" }}
                   src={colorImages[selectedColor]}
                   alt={`iPhone Case ${selectedColor}`}
-                  className="w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.15)] z-10 mix-blend-multiply"
+                  className="w-full h-full object-cover z-10"
                 />
               </AnimatePresence>
-              <div className="absolute bottom-6 left-6 flex gap-2">
-                <div className="bg-white/80 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-blue-600 shadow-sm">Pronta Entrega</div>
-                <div className="bg-white/80 backdrop-blur px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-foreground shadow-sm">Premium Edition</div>
+              <div className="absolute bottom-6 left-6 flex gap-2 z-20">
+                <div className="bg-blue-600 text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-lg">Pronta Entrega</div>
+                <div className="bg-white text-black px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-lg">9H Glass</div>
               </div>
             </motion.div>
 
